@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: 232 98 26;
+  --accent-light: 240 120 64;
+  --accent-dark: 192 78 14;
+  
+  /* Light Mode */
+  --surface: 248 249 250;
+  --surface-card: 255 255 255;
+  --surface-border: 233 236 239;
+  --surface-secondary: 241 243 245;
+  --text-primary: 26 26 27;
+  --text-secondary: 73 80 87;
+  --text-muted: 173 181 189;
+}
+
+.dark {
+  /* Dark Mode */
+  --surface: 15 15 16;
+  --surface-card: 23 23 26;
+  --surface-border: 42 42 48;
+  --surface-secondary: 31 31 35;
+  --text-primary: 255 255 255;
+  --text-secondary: 161 161 170;
+  --text-muted: 82 82 91;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-surface text-main antialiased transition-colors duration-300;
+  }
+
+  * {
+    @apply border-surface-border;
+  }
+}
+
+@layer components {
+  .section-heading {
+    @apply font-display text-4xl md:text-5xl font-bold tracking-tight text-main;
+  }
+
+  .section-label {
+    @apply text-accent font-display text-sm font-semibold tracking-widest uppercase;
+  }
+
+  .card-glass {
+    @apply bg-surface-card border border-surface-border rounded-2xl shadow-sm dark:shadow-none;
+    backdrop-filter: blur(12px);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-light text-white font-display font-semibold rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-accent/20;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 border border-surface-border hover:border-accent text-main font-display font-semibold rounded-xl transition-all duration-300 hover:bg-accent/5;
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+  .animate-delay-600 { animation-delay: 600ms; }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent via-orange-400 to-yellow-400 bg-clip-text text-transparent;
+  }
+
+  .glow {
+    box-shadow: 0 0 40px rgba(232, 98, 26, 0.15);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-surface;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-surface-border rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-accent/50;
+}
