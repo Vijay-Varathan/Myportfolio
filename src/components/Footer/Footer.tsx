@@ -36,7 +36,7 @@ export default function Footer() {
               <Github size={18} />
             </a>
             <a
-              href="https://www.linkedin.com/in/vijay-v497b512a2"
+              href="https://www.linkedin.com/in/vijaykumar-v-497b512a2/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
